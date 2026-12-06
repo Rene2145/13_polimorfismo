@@ -1,20 +1,43 @@
-#include <iostream>
+#include<iostream>
 using namespace std;
 
-int main (){
-	
-Vector operator*(float k);
-float operator*(Vector& v);
+class Vector{
+    private:
+        float x,y;
+    public:
+        Vector(float x=0,float y=0);
+        Vector operator*(float k);
+        friend istream& operator>>(istream& is,Vector& v);
+        friend ostream& operator<<(ostream& os,Vector v);
+};
 
-Vector& operator+=(Vector& v);
-Vector& operator-=(Vector& v);
+Vector::Vector(float x,float y){
+    this->x=x;
+    this->y=y;
+}
 
-friend istream& operator>>(istream& is, Vector& v);
+Vector Vector::operator*(float k){
+    return Vector(x*k,y*k);
+}
 
-v2 = v1 * 4;
-v2 = 4 * v1;
+istream& operator>>(istream& is,Vector& v){
+    is>>v.x>>v.y;
+    return is;
+}
 
+ostream& operator<<(ostream& os,Vector v){
+    os<<"("<<v.x<<", "<<v.y<<")";
+    return os;
+}
 
-
-	return 0;
+int main(){
+    Vector v1,v2;
+    cout<<"v1 (x y): ";
+    cin>>v1;
+    cout<<"v2 (x y): ";
+    cin>>v2;
+    cout<<"v1: "<<v1<<endl;
+    cout<<"v2: "<<v2<<endl;
+    cout<<"v1 * 3: "<<v1*3<<endl;
+    return 0;
 }
