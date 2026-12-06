@@ -7,6 +7,9 @@ class Vector{
     public:
         Vector(float x=0,float y=0);
         Vector operator*(float k);
+        float operator*(Vector& v);
+        Vector& operator+=(Vector& v);
+        Vector& operator-=(Vector& v);
         friend istream& operator>>(istream& is,Vector& v);
         friend ostream& operator<<(ostream& os,Vector v);
 };
@@ -18,6 +21,22 @@ Vector::Vector(float x,float y){
 
 Vector Vector::operator*(float k){
     return Vector(x*k,y*k);
+}
+
+float Vector::operator*(Vector& v){
+    return x*v.x+y*v.y;
+}
+
+Vector& Vector::operator+=(Vector& v){
+    x+=v.x;
+    y+=v.y;
+    return *this;
+}
+
+Vector& Vector::operator-=(Vector& v){
+    x-=v.x;
+    y-=v.y;
+    return *this;
 }
 
 istream& operator>>(istream& is,Vector& v){
@@ -39,5 +58,10 @@ int main(){
     cout<<"v1: "<<v1<<endl;
     cout<<"v2: "<<v2<<endl;
     cout<<"v1 * 3: "<<v1*3<<endl;
+    cout<<"v1 * v2: "<<v1*v2<<endl;
+    v1+=v2;
+    cout<<"v1 += v2: "<<v1<<endl;
+    v1-=v2;
+    cout<<"v1 -= v2: "<<v1<<endl;
     return 0;
 }
