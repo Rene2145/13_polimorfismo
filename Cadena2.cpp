@@ -46,12 +46,32 @@ class Rectangulo:public Figura{
         }
 };
 
+class Rombo:public Figura{
+    private:
+        float D,d;
+    public:
+        Rombo(float D,float d){
+            this->D=D;
+            this->d=d;
+        }
+        float area(){
+            return D*d/2;
+        }
+        void mostrar(){
+            cout<<"Rombo: "<<D<<", "<<d<<endl;
+        }
+        void dibujar(){
+            cout<<"  *\n * *\n*   *\n * *\n  *\n";
+        }
+};
+
 int main(){
     Triangulo t1(6,4),t2(8,5);
     Rectangulo r1(5,3),r2(9,4);
-    Figura* f[4]={&t1,&t2,&r1,&r2};
+    Rombo d1(10,6),d2(12,8);
+    Figura* f[6]={&t1,&t2,&r1,&r2,&d1,&d2};
 
-    for(int i=0;i<4;i++){
+    for(int i=0;i<6;i++){
         f[i]->mostrar();
         f[i]->dibujar();
         cout<<"Area: "<<f[i]->area()<<endl<<endl;
